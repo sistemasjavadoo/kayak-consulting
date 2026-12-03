@@ -458,28 +458,6 @@
             border-color: rgba(148, 163, 184, 0.35);
         }
 
-        /* Siemens wordmark is white; same frame size, navy fill */
-        .client-logo-slot--siemens {
-            background: #000028;
-            border-color: rgba(0, 0, 40, 0.45);
-        }
-
-        .client-logo-slot--siemens:hover {
-            background: #000033;
-            border-color: rgba(0, 0, 40, 0.6);
-        }
-
-        /* Elementum wordmark is white on black */
-        .client-logo-slot--elementum {
-            background: #000000;
-            border-color: rgba(0, 0, 0, 0.45);
-        }
-
-        .client-logo-slot--elementum:hover {
-            background: #111111;
-            border-color: rgba(0, 0, 0, 0.6);
-        }
-
         .client-logo-img {
             max-width: 100%;
             max-height: 2rem;
@@ -501,11 +479,11 @@
             opacity: 1;
         }
 
-        .client-logo-img--color {
-            filter: grayscale(0.35) saturate(0.85);
+        .client-logo-img {
+            filter: grayscale(1);
         }
 
-        .client-logo-slot:hover .client-logo-img--color {
+        .client-logo-slot:hover .client-logo-img {
             filter: none;
         }
 
@@ -1146,25 +1124,25 @@
         </p>
         <div class="flex flex-wrap items-center justify-start gap-4 md:gap-5">
             <div class="client-logo-slot">
-                <img src="logos/ml.png" alt="MercadoLibre" class="client-logo-img client-logo-img--color">
+                <img src="logos/ml.webp" alt="MercadoLibre" class="client-logo-img">
             </div>
             <div class="client-logo-slot">
-                <img src="logos/rtr.jpg" alt="Rent The Runway" class="client-logo-img client-logo-img--color">
-            </div>
-            <div class="client-logo-slot client-logo-slot--siemens">
-                <img src="logos/siemens-brand.png" alt="Siemens" class="client-logo-img">
+                <img src="logos/rtr.webp" alt="Rent The Runway" class="client-logo-img">
             </div>
             <div class="client-logo-slot">
-                <img src="logos/vw.jpeg" alt="Volkswagen" class="client-logo-img">
+                <img src="logos/siemens.webp" alt="Siemens" class="client-logo-img">
             </div>
             <div class="client-logo-slot">
-                <img src="logos/telecom.jpeg" alt="Telecom" class="client-logo-img">
-            </div>
-            <div class="client-logo-slot client-logo-slot--elementum">
-                <img src="logos/elementum.png" alt="Elementum" class="client-logo-img">
+                <img src="logos/vw.webp" alt="Volkswagen" class="client-logo-img">
             </div>
             <div class="client-logo-slot">
-                <img src="logos/coforge.svg" alt="Coforge" class="client-logo-img client-logo-img--color">
+                <img src="logos/telecom.webp" alt="Telecom" class="client-logo-img">
+            </div>
+            <div class="client-logo-slot">
+                <img src="logos/elementum.webp" alt="Elementum" class="client-logo-img">
+            </div>
+            <div class="client-logo-slot">
+                <img src="logos/coforge.svg" alt="Coforge" class="client-logo-img">
             </div>
         </div>
     </div>
