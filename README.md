@@ -6,7 +6,7 @@ Book a call: http://127.0.0.1:8765/?mode=meeting#contact
 
 Open these before a live demo so the portfolio can warm the app. **Smart Supply** still pings health on **Open Live Demo**.
 
-**AI SRE**, **Classifier**, and **Agnostic Search** no longer wake dynos: live buttons show a message asking for a LinkedIn DM to Federico Autalan.
+**AI SRE**, **Classifier**, and **Agnostic Search** no longer wake dynos: live buttons show a message asking for a LinkedIn DM to the author.
 
 | Demo | Link | Live demo click |
 |------|------|-----------------|
