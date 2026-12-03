@@ -27,3 +27,6 @@ __pycache__/
 # Logs / OS
 *.log
 Thumbs.db
+
+# Cursor
+.cursor/
