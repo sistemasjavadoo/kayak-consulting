@@ -137,6 +137,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 1rem;
             max-width: 80rem;
             margin: 0 auto;
@@ -169,6 +170,63 @@
             font-weight: 600;
             letter-spacing: 0.14em;
             text-transform: uppercase;
+        }
+
+        @media (max-width: 479px) {
+            .nav-bar {
+                gap: 0.5rem;
+                padding-inline: 1rem;
+            }
+
+            .nav-links {
+                gap: 0.4rem;
+            }
+
+            .nav-contact {
+                margin-left: 0;
+                padding: 0.4rem 0.7rem;
+            }
+        }
+
+        .nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: none;
+            flex-basis: 100%;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .nav-menu.is-open {
+            display: flex;
+        }
+
+        .nav-menu .nav-link {
+            padding: 0.7rem 0.25rem;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        @media (min-width: 1024px) {
+            .nav-menu,
+            .nav-menu.is-open {
+                display: none;
+            }
         }
 
         .nav-slash {
@@ -1054,23 +1112,40 @@
 
         <img src="logos/kayak-consulting-logo.svg" alt="" width="32" height="32" class="h-8 w-8 shrink-0 opacity-90" aria-hidden="true" />
 
-        <span class="block whitespace-nowrap text-left text-sm font-bold uppercase tracking-[0.08em]">Kayak Consulting LLC</span>
+        <span class="block whitespace-nowrap text-left text-xs font-bold uppercase tracking-[0.05em] sm:text-sm sm:tracking-[0.08em]">Kayak Consulting LLC</span>
 
     </a>
 
     <div class="nav-links">
 
-        <a href="#solutions" data-nav="experience" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden sm:inline">Experience</a>
+        <a href="#solutions" data-nav="experience" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden lg:inline">Experience</a>
 
-        <span class="nav-slash hidden sm:inline" aria-hidden="true">/</span>
+        <span class="nav-slash hidden lg:inline" aria-hidden="true">/</span>
 
-        <a href="#portfolio" data-nav="portfolio" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition">Portfolio</a>
+        <a href="#portfolio" data-nav="portfolio" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden lg:inline">Portfolio</a>
 
-        <span class="nav-slash hidden md:inline" aria-hidden="true">/</span>
+        <span class="nav-slash hidden lg:inline" aria-hidden="true">/</span>
 
-        <a href="#engagement" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden md:inline">Engagement</a>
+        <a href="#engagement" data-nav="engagement" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden lg:inline">Engagement</a>
+
+        <span class="nav-slash hidden lg:inline" aria-hidden="true">/</span>
+
+        <a href="#recommendations" data-nav="recommendations" class="nav-link text-[var(--muted)] hover:text-[var(--ink)] transition hidden lg:inline">Recommendations</a>
 
         <a href="#contact" data-nav="contact" class="btn-primary nav-contact">Contact</a>
+
+        <button type="button" id="nav-toggle" class="nav-toggle lg:hidden" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+    </div>
+
+    <div id="nav-menu" class="nav-menu">
+
+        <a href="#solutions" data-nav="experience" class="nav-link">Experience</a>
+        <a href="#portfolio" data-nav="portfolio" class="nav-link">Portfolio</a>
+        <a href="#engagement" data-nav="engagement" class="nav-link">Engagement</a>
+        <a href="#recommendations" data-nav="recommendations" class="nav-link">Recommendations</a>
 
     </div>
 
@@ -2678,6 +2753,8 @@
             const on =
                 (active && key === "portfolio") ||
                 (!active && key === "experience" && window.location.hash.replace(/^#/, "") === "solutions") ||
+                (!active && key === "engagement" && window.location.hash.replace(/^#/, "") === "engagement") ||
+                (!active && key === "recommendations" && window.location.hash.replace(/^#/, "") === "recommendations") ||
                 (!active && key === "contact" && window.location.hash.replace(/^#/, "") === "contact");
             link.classList.toggle("is-active", on);
         });
@@ -2700,7 +2777,7 @@
         const fromQuery = new URLSearchParams(window.location.search).get("section");
         const fromHash = window.location.hash.replace(/^#/, "");
         const id = fromQuery || fromHash;
-        if (id === "solutions" || id === "contact" || id === "engagement") {
+        if (id === "solutions" || id === "contact" || id === "engagement" || id === "recommendations") {
             return id;
         }
         return "";
@@ -2746,6 +2823,27 @@
             window.setTimeout(() => section.classList.remove("demo-deep-link-highlight"), 2500);
         });
     }
+
+    const navToggle = document.getElementById("nav-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    function setNavMenu(open) {
+        navMenu?.classList.toggle("is-open", open);
+        navToggle?.setAttribute("aria-expanded", String(open));
+        navToggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    navToggle?.addEventListener("click", () => setNavMenu(!navMenu?.classList.contains("is-open")));
+    navMenu?.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            setNavMenu(false);
+        }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            setNavMenu(false);
+        }
+    });
 
     document.getElementById("nav-brand")?.addEventListener("click", (event) => {
         event.preventDefault();
