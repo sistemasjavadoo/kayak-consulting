@@ -33,6 +33,8 @@
             --accent: #D4A574;
             --accent-hover: #E0B88A;
             --accent-dim: rgba(212, 165, 116, 0.16);
+            --accent-line: rgba(212, 165, 116, 0.28);
+            --accent-line-strong: rgba(212, 165, 116, 0.35);
         }
 
         body {
@@ -53,6 +55,10 @@
             overflow: visible;
         }
 
+        .portfolio-section {
+            background: var(--surface);
+        }
+
         .hero-shell {
             background:
                 radial-gradient(ellipse 70% 50% at 10% 0%, rgba(212, 165, 116, 0.08), transparent 55%),
@@ -66,7 +72,7 @@
         }
 
         .card:hover {
-            border-color: rgba(212, 165, 116, 0.35);
+            border-color: var(--accent-line-strong);
         }
 
         .btn-primary {
@@ -505,11 +511,11 @@
         }
 
         .portfolio-card:hover {
-            border-color: rgba(212, 165, 116, 0.35);
+            border-color: var(--accent-line-strong);
         }
 
         .portfolio-card--featured {
-            border-color: rgba(212, 165, 116, 0.28);
+            border-color: var(--accent-line);
             background: var(--surface-2);
         }
 
@@ -520,7 +526,7 @@
             text-transform: uppercase;
             color: var(--accent);
             background: var(--accent-dim);
-            border: 1px solid rgba(212, 165, 116, 0.28);
+            border: 1px solid var(--accent-line);
             padding: 0.2rem 0.55rem;
             border-radius: 0.35rem;
         }
@@ -1259,7 +1265,7 @@
 
 
 
-<section id="portfolio" class="py-24 px-6" style="background: var(--surface);">
+<section id="portfolio" class="portfolio-section py-24 px-6">
 
     <div class="max-w-7xl mx-auto">
 
@@ -1295,27 +1301,27 @@
 
                     <div class="portfolio-demo-copy">
 
-                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[rgba(212,165,116,0.28)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[ var(--accent-line)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
 
                             Live Demo
 
                         </span>
 
-                        <h3 class="text-2xl font-bold text-white mb-3">Demo Enterprise RAG</h3>
+                        <h3 class="text-2xl font-bold text-[var(--ink)] mb-3">Demo Enterprise RAG</h3>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             Inside a company, getting a straight answer with a source is the hard part. Otherwise you dig through handbooks, clause libraries, and shared drives.
 
                         </p>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             One RAG core (generate + cite), scoped by area. Policies and Legal keep separate adapters and indexes so retrieval never mixes. Ask in the right area; get an answer with citations you can check.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             Intentionally small for a clear walkthrough. Same made-up company. Built to show how you’d wire this into a Spring Boot shop.
 
@@ -1361,7 +1367,7 @@
 
                     <div class="portfolio-demo-preview rounded-xl border border-slate-700/80 bg-slate-950/80 p-4 flex flex-col">
 
-                        <p class="text-slate-500 uppercase tracking-widest text-[0.65rem] mb-3 px-1">Scoped retrieval · Policies vs Legal</p>
+                        <p class="text-[var(--muted)] uppercase tracking-widest text-[0.65rem] mb-3 px-1">Scoped retrieval · Policies vs Legal</p>
 
                         <div class="classifier-carousel" data-portfolio-carousel data-carousel-autoplay="false">
 
@@ -1443,33 +1449,33 @@
 
                     <div class="portfolio-demo-copy">
 
-                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[rgba(212,165,116,0.28)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[ var(--accent-line)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
 
                             Live Demo
 
                         </span>
 
-                        <h3 class="text-2xl font-bold text-white mb-3">AI SRE Incident Pipeline</h3>
+                        <h3 class="text-2xl font-bold text-[var(--ink)] mb-3">AI SRE Incident Pipeline</h3>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             Production alerts often name the condition, not the failing line. On-call opens a ticket and starts from scratch.
 
                         </p>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             A Spring Boot app tags errors and sends them to New Relic. A Python agent handles the webhook, enriches thin payloads via API, matches similar incidents in pgvector, pulls source from GitHub, runs LLM analysis, and creates or updates Jira. I left dedup and routing in plain code, so the agent can't invent a route.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             Faster response and resolution: the ticket already carries repo, file, analysis, and prior context so nobody rebuilds the story by hand. One deployment for the whole fleet, customizable to your stack, without bolting on a separate closed product per service.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             Two apps in the demo: the client injects faults; the agent is what you would run once for the company.
 
@@ -1525,7 +1531,7 @@
 
                     <div class="portfolio-demo-preview rounded-xl border border-slate-700/80 bg-slate-950/80 p-4 flex flex-col">
 
-                        <p class="text-slate-500 uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · New Relic → agent → Jira</p>
+                        <p class="text-[var(--muted)] uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · New Relic → agent → Jira</p>
 
                         <div class="classifier-carousel" data-portfolio-carousel>
 
@@ -1622,27 +1628,27 @@
 
                     <div class="portfolio-demo-copy">
 
-                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[rgba(212,165,116,0.28)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[ var(--accent-line)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
 
                             Live Demo
 
                         </span>
 
-                        <h3 class="text-2xl font-bold text-white mb-3">SmartSupply Agent</h3>
+                        <h3 class="text-2xl font-bold text-[var(--ink)] mb-3">SmartSupply Agent</h3>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             A customer order mixes quantity, deadline, in-house stock, and several suppliers with different prices and lead times. On top of that you have shifting context: a hurricane near a port, higher rates, customs holdups. Working out the best mix by hand is slow and easy to get wrong.
 
                         </p>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             The demo captures that context as free-text notes per supplier (a POC shortcut). The agent weighs structured data and those notes together: warehouse stock first, then one or more external suppliers when needed, respecting delivery dates.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             You get a quote that protects margin while meeting the deadline, with the reasoning spelled out. A human approves before anything ships.
 
@@ -1684,7 +1690,7 @@
 
                     <div class="portfolio-demo-preview rounded-xl border border-slate-700/80 bg-slate-950/80 p-4 flex flex-col">
 
-                        <p class="text-slate-500 uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · procurement sandbox</p>
+                        <p class="text-[var(--muted)] uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · procurement sandbox</p>
 
                         <div class="classifier-carousel" data-portfolio-carousel>
 
@@ -1760,27 +1766,27 @@
 
                     <div class="portfolio-demo-copy">
 
-                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[rgba(212,165,116,0.28)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[ var(--accent-line)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
 
                             Live Demo
 
                         </span>
 
-                        <h3 class="text-2xl font-bold text-white mb-3">Customer Message Classifier</h3>
+                        <h3 class="text-2xl font-bold text-[var(--ink)] mb-3">Customer Message Classifier</h3>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             Incoming messages do not arrive labeled. Someone has to read each one, pick the right queue (complaint, sales, shipping), and only then can the customer get a proper reply.
 
                         </p>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             A FastAPI service classifies intent, suggests a department, and drafts a short reply. Same model for web, WhatsApp, email, and SMS; no training dataset required. Live today on the web API; WhatsApp handlers are in the repo.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             Less time on manual triage and faster first responses: every message returns a department, suggested reply, and confidence score.
 
@@ -1822,7 +1828,7 @@
 
                     <div class="portfolio-demo-preview rounded-xl border border-slate-700/80 bg-slate-950/80 p-4 flex flex-col">
 
-                        <p class="text-slate-500 uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · sample classifications</p>
+                        <p class="text-[var(--muted)] uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · sample classifications</p>
 
                         <div class="classifier-carousel" data-portfolio-carousel>
 
@@ -1888,27 +1894,27 @@
 
                     <div class="portfolio-demo-copy">
 
-                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[rgba(212,165,116,0.28)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                        <span class="inline-flex w-fit items-center gap-2 rounded-md bg-[var(--accent-dim)] border border-[ var(--accent-line)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
 
                             Live Demo
 
                         </span>
 
-                        <h3 class="text-2xl font-bold text-white mb-3">Agnostic Search Gateway</h3>
+                        <h3 class="text-2xl font-bold text-[var(--ink)] mb-3">Agnostic Search Gateway</h3>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             Exact-keyword search breaks down on incidents and contracts. You cannot remember how a case was worded last time, or the new report sounds different even when the issue is the same.
 
                         </p>
 
-                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">
 
                             Ingest records from Jira, SAP, ServiceNow, and similar systems, then search the history in plain language. Vectors live in pgvector; lookups are SQL and cosine math, not an LLM call every time.
 
                         </p>
 
-                        <p class="text-gray-500 text-xs mb-4">
+                        <p class="text-[var(--muted)] text-xs mb-4">
 
                             You find similar past cases even when the wording changes. The POC covers IT incidents and purchasing contracts.
 
@@ -1952,7 +1958,7 @@
 
                     <div class="portfolio-demo-preview rounded-xl border border-slate-700/80 bg-slate-950/80 p-4 flex flex-col">
 
-                        <p class="text-slate-500 uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · semantic knowledge search</p>
+                        <p class="text-[var(--muted)] uppercase tracking-widest text-[0.65rem] mb-3 px-1">Live UI · semantic knowledge search</p>
 
                         <div class="classifier-carousel" data-portfolio-carousel>
 
@@ -2037,7 +2043,7 @@
 
                 <h3 class="text-xl font-bold mb-3">Marketplace &amp; eCommerce Scale</h3>
 
-                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                <p class="text-[var(--muted)] text-sm leading-relaxed mb-5">
 
                     High-traffic Java services for global marketplaces: catalog, checkout flows, and inventory orchestration with strict latency and reliability targets.
 
@@ -2061,7 +2067,7 @@
 
                 <h3 class="text-xl font-bold mb-3">AWS Event-Driven Platforms</h3>
 
-                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                <p class="text-[var(--muted)] text-sm leading-relaxed mb-5">
 
                     Event-driven pipelines on Kinesis, SQS, and Lambda: decoupled services, retries, and tracing for production workloads.
 
@@ -2085,7 +2091,7 @@
 
                 <h3 class="text-xl font-bold mb-3">Enterprise Integration</h3>
 
-                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                <p class="text-[var(--muted)] text-sm leading-relaxed mb-5">
 
                     Backend work for automotive, telecom, and industrial clients: legacy integration, API gateways, and tuning on PostgreSQL-heavy stacks.
 
@@ -2109,7 +2115,7 @@
 
                 <h3 class="text-xl font-bold mb-3">Subscription &amp; Fulfillment Logic</h3>
 
-                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                <p class="text-[var(--muted)] text-sm leading-relaxed mb-5">
 
                     Inventory and fulfillment engines for fashion rental: availability, warehouse routing, and the SLAs customers actually see.
 
@@ -2355,7 +2361,7 @@
     href="https://www.linkedin.com/in/federico-a-8845368/"
     target="_blank"
     rel="noopener noreferrer"
-    class="linkedin-cta fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl bg-[#0A66C2] px-5 py-4 text-white shadow-2xl transition hover:scale-105 hover:bg-[#004182] sm:bottom-6 sm:right-6"
+    class="linkedin-cta fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl bg-[#0A66C2] px-5 py-4 text-[var(--ink)] shadow-2xl transition hover:scale-105 hover:bg-[#004182] sm:bottom-6 sm:right-6"
     aria-label="Let's connect on LinkedIn"
 >
 
