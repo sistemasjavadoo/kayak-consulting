@@ -74,6 +74,22 @@
             border-color: var(--accent-line-strong);
         }
 
+        .recommendations-grid {
+            display: grid;
+            gap: clamp(1rem, 2.5vw, 2rem);
+            align-items: stretch;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        }
+
+        .recommendations-grid > .card {
+            padding: clamp(1.25rem, 2.5vw, 2rem);
+        }
+
+        .recommendations-grid figcaption {
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
         .btn-primary {
             background: var(--accent);
             color: #1A140C;
@@ -2344,11 +2360,11 @@
         <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Recommendations</h2>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
+    <div class="recommendations-grid mt-10">
         <figure class="card relative rounded-xl p-6 flex flex-col">
             <svg class="absolute right-5 top-5 h-10 w-10 text-[var(--accent)] opacity-25" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5C6 6 3.5 9 3.5 13v6h7v-7H6.7c.2-2 1.4-3.6 3.3-4.4L9.5 5zm10 0C16 6 13.5 9 13.5 13v6h7v-7h-3.8c.2-2 1.4-3.6 3.3-4.4L19.5 5z"/></svg>
             <blockquote class="text-[var(--muted)] leading-relaxed pr-10">
-                Fede worked closely with our Staff Engineers on multiple proof-of-concepts, helping to evaluate new technologies and architectural approaches with both curiosity and sound engineering judgement. Even years later, <strong class="font-semibold text-[var(--ink)]">the services, patterns and foundations he put in place continue to play a crucial role in our production systems.</strong>
+                Fede <strong class="font-semibold text-[var(--ink)]">worked closely with our Staff Engineers</strong> on multiple proof-of-concepts, helping to evaluate new technologies and architectural approaches with both curiosity and sound engineering judgement. Even years later, <strong class="font-semibold text-[var(--ink)]">the services, patterns and foundations he put in place continue to play a crucial role in our production systems.</strong>
             </blockquote>
             <figcaption class="mt-6 flex items-center gap-3">
                 <img src="recommendations/jq.webp" alt="John Quinlivan" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover">
@@ -2358,9 +2374,7 @@
                 </div>
             </figcaption>
         </figure>
-    </div>
 
-    <div class="max-w-2xl">
         <figure class="card relative rounded-xl p-6 flex flex-col">
             <svg class="absolute right-5 top-5 h-10 w-10 text-[var(--accent)] opacity-25" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5C6 6 3.5 9 3.5 13v6h7v-7H6.7c.2-2 1.4-3.6 3.3-4.4L9.5 5zm10 0C16 6 13.5 9 13.5 13v6h7v-7h-3.8c.2-2 1.4-3.6 3.3-4.4L19.5 5z"/></svg>
             <blockquote class="text-[var(--muted)] leading-relaxed pr-10">
@@ -2374,6 +2388,9 @@
                 </div>
             </figcaption>
         </figure>
+    </div>
+
+    <div>
         <a
             href="https://www.linkedin.com/in/federico-a-8845368/details/recommendations/"
             target="_blank"
